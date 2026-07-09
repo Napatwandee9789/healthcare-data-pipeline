@@ -10,7 +10,6 @@ from airflow.providers.google.cloud.transfers.gcs_to_bigquery import (
     GCSToBigQueryOperator,
 )
 
-# ดึงค่าคอนฟิกจากไฟล์ตั้งค่าของคุณ
 from config.config import (
     PROJECT_ID,
     BUCKET_NAME,
@@ -48,7 +47,7 @@ with DAG(
             op_kwargs={"table_name": table},
         )
 
-        # [Green Branch - Runs when new data is found]
+        # [- Runs when new data is found]
         extract_from_supabase = PythonOperator(
             task_id=f"extract_{table}_delta",
             python_callable=extract_supabase_to_csv,
@@ -76,7 +75,7 @@ with DAG(
             gcp_conn_id="google_cloud_default",
         )
 
-        # [Pink Branch - Runs when there is no new data]
+        # [- Runs when there is no new data]
         skip_dbt_trigger = EmptyOperator(task_id=f"skip_dbt_trigger_{table}")
 
         # Connect tasks for each table branch inside the loop
