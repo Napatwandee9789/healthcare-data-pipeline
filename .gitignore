@@ -16,3 +16,5 @@ dbt_config/hospital-dw-key.json
 # dbt profiles
 profiles.yml
 
+config/airflow.cfg
+
