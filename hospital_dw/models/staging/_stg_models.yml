@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_patients
+    description: "Staging model for patient demographic data. Cleaned and deduplicated using incremental merge logic."
+    columns:
+      - name: patient_id
+        description: "Primary key. Unique identifier for each patient."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_admissions
+    description: "Staging model for hospital admission records."
+    columns:
+      - name: adm_id
+        description: "Primary key. Unique identifier for each hospital admission event."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_d_icd_diagnoses
+    description: "Staging model for the ICD code dictionary mapping codes to disease descriptions."
+    columns:
+      - name: icd9_code
+        description: "Primary key. The official ICD9 code used for diagnosis classification."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_diagnoses_icd
+    description: "Staging model for patient diagnosis records mapped to each admission."
+    columns:
+      - name: row_id
+        description: "Primary key. Unique identifier for each diagnosis record row."
+        data_tests:
+          - unique
+          - not_null

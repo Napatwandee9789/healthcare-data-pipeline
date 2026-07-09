@@ -1,0 +1,18 @@
+# Virtual Environment
+.venv/
+
+# Environment variables & Secrets
+.env
+.user.yml
+.airflow_variable.json
+dbt_config/hospital-dw-key.json
+*.json
+
+# IDEs & System files
+.vscode/
+.idea/
+.DS_Store
+
+# dbt profiles
+profiles.yml
+

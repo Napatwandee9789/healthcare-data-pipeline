@@ -1,0 +1,175 @@
+[0m21:42:26.229933 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258A4C6A090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258AA307B30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258A90255B0>]}
+
+
+============================== 21:42:26.337635 | ca6a74d3-3396-4071-a5aa-2aac98de0502 ==============================
+[0m21:42:26.337635 [info ] [MainThread]: Running with dbt=1.11.11
+[0m21:42:26.337635 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\loq\\.dbt', 'indirect_selection': 'eager', 'invocation_command': 'dbt init hospital_dw', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m21:42:26.510263 [info ] [MainThread]: Creating dbt configuration folder at C:\Users\loq\.dbt
+[0m21:42:26.519475 [debug] [MainThread]: Starter project path: C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Lib\site-packages\dbt\include\starter_project
+[0m21:42:26.547172 [info ] [MainThread]: 
+Your new dbt project "hospital_dw" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m21:42:26.552178 [info ] [MainThread]: Setting up your profile.
+[0m21:43:34.709661 [error] [MainThread]: Encountered an error:
+
+[0m21:43:34.710257 [error] [MainThread]: Traceback (most recent call last):
+  File "C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Lib\site-packages\dbt\cli\requires.py", line 182, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Lib\site-packages\dbt\cli\requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Lib\site-packages\dbt\cli\main.py", line 488, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Lib\site-packages\dbt\task\init.py", line 346, in run
+    self.setup_profile(profile_name)
+  File "C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Lib\site-packages\dbt\task\init.py", line 261, in setup_profile
+    adapter = self.ask_for_adapter_choice()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Lib\site-packages\dbt\task\init.py", line 242, in ask_for_adapter_choice
+    numeric_choice = click.prompt(prompt_msg, type=click.INT)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Lib\site-packages\click\termui.py", line 218, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Lib\site-packages\click\termui.py", line 201, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m21:43:34.713069 [debug] [MainThread]: Command `dbt init` failed at 21:43:34.713069 after 68.82 seconds
+[0m21:43:34.713069 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258A90F5D00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258AA38C980>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000258ABB08C50>]}
+[0m21:43:34.714577 [debug] [MainThread]: Flushing usage events
+[0m21:43:36.217299 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m14:33:55.176415 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015469D0C500>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015469D3F050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015469D3EC00>]}
+
+
+============================== 14:33:55.187426 | 6c1f7536-1bd0-4d7a-a956-6e9e53d26b43 ==============================
+[0m14:33:55.187426 [info ] [MainThread]: Running with dbt=1.11.11
+[0m14:33:55.189412 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\loq\\.dbt', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt debug', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m14:33:55.232814 [info ] [MainThread]: dbt version: 1.11.11
+[0m14:33:55.233888 [info ] [MainThread]: python version: 3.12.7
+[0m14:33:55.233888 [info ] [MainThread]: python path: C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Scripts\python.exe
+[0m14:33:55.235395 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m14:33:55.243813 [error] [MainThread]: Encountered an error:
+Parsing Error
+  Env var required but not provided: 'BIGQUERY_KEYFILE'
+[0m14:33:55.244821 [debug] [MainThread]: Command `dbt debug` failed at 14:33:55.244821 after 0.28 seconds
+[0m14:33:55.246438 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015469D3EC00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001546BC9AEA0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001546BC9A2D0>]}
+[0m14:33:55.246438 [debug] [MainThread]: Flushing usage events
+[0m14:33:56.668549 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m14:34:34.884621 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DD48D59D90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DD4C325100>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DD4B93F380>]}
+
+
+============================== 14:34:34.884621 | 0eef1d54-a9d8-43e3-936c-2e686e8081be ==============================
+[0m14:34:34.884621 [info ] [MainThread]: Running with dbt=1.11.11
+[0m14:34:34.884621 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\loq\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt debug', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m14:34:34.905227 [info ] [MainThread]: dbt version: 1.11.11
+[0m14:34:34.905227 [info ] [MainThread]: python version: 3.12.7
+[0m14:34:34.909570 [info ] [MainThread]: python path: C:\Users\loq\personal_project\healthcare-data-pipeline\.venv\Scripts\python.exe
+[0m14:34:34.909938 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m14:34:39.698853 [info ] [MainThread]: Using profiles dir at C:\Users\loq\.dbt
+[0m14:34:39.699853 [info ] [MainThread]: Using profiles.yml file at C:\Users\loq\.dbt\profiles.yml
+[0m14:34:39.700855 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\loq\personal_project\healthcare-data-pipeline\dbt_project.yml
+[0m14:34:39.700855 [info ] [MainThread]: adapter type: bigquery
+[0m14:34:39.701853 [info ] [MainThread]: adapter version: 1.11.1
+[0m14:34:39.701853 [info ] [MainThread]: Configuration:
+[0m14:34:39.703040 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m14:34:39.703352 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m14:34:39.704125 [info ] [MainThread]: Required dependencies:
+[0m14:34:39.704125 [debug] [MainThread]: Executing "git --help"
+[0m14:34:39.750981 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m14:34:39.750981 [debug] [MainThread]: STDERR: "b''"
+[0m14:34:39.750981 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m14:34:39.750981 [info ] [MainThread]: Connection:
+[0m14:34:39.750981 [info ] [MainThread]:   method: service-account
+[0m14:34:39.750981 [info ] [MainThread]:   database: esoteric-energy-500012-e5
+[0m14:34:39.753109 [info ] [MainThread]:   execution_project: esoteric-energy-500012-e5
+[0m14:34:39.753109 [info ] [MainThread]:   schema: analytics_dw
+[0m14:34:39.754123 [info ] [MainThread]:   location: None
+[0m14:34:39.754123 [info ] [MainThread]:   priority: None
+[0m14:34:39.754809 [info ] [MainThread]:   maximum_bytes_billed: None
+[0m14:34:39.754809 [info ] [MainThread]:   impersonate_service_account: None
+[0m14:34:39.754809 [info ] [MainThread]:   job_retry_deadline_seconds: None
+[0m14:34:39.754809 [info ] [MainThread]:   job_retries: 1
+[0m14:34:39.754809 [info ] [MainThread]:   job_creation_timeout_seconds: None
+[0m14:34:39.754809 [info ] [MainThread]:   job_execution_timeout_seconds: None
+[0m14:34:39.754809 [info ] [MainThread]:   timeout_seconds: None
+[0m14:34:39.754809 [info ] [MainThread]:   client_id: None
+[0m14:34:39.754809 [info ] [MainThread]:   token_uri: None
+[0m14:34:39.754809 [info ] [MainThread]:   compute_region: None
+[0m14:34:39.758856 [info ] [MainThread]:   dataproc_cluster_name: None
+[0m14:34:39.759365 [info ] [MainThread]:   gcs_bucket: None
+[0m14:34:39.759365 [info ] [MainThread]:   dataproc_batch: None
+[0m14:34:39.760388 [info ] [MainThread]: Registered adapter: bigquery=1.11.1
+[0m14:34:40.395396 [debug] [MainThread]: Acquiring new bigquery connection 'debug'
+[0m14:34:40.395396 [debug] [MainThread]: On debug: select 1 as id
+[0m14:34:40.395396 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m14:34:40.395396 [debug] [MainThread]: BigQuery adapter: Got an error when attempting to create a bigquery " "client: '[Errno 2] No such file or directory: 'C:\\Users\\loq\\.dbt\\hospital-dw-key.json''
+[0m14:34:40.395396 [debug] [MainThread]: BigQuery adapter: Unhandled error while running:
+select 1 as id
+[0m14:34:40.395396 [debug] [MainThread]: BigQuery adapter: Database Error
+  [Errno 2] No such file or directory: 'C:\\Users\\loq\\.dbt\\hospital-dw-key.json'
+[0m14:34:40.395396 [info ] [MainThread]:   Connection test: [[31mERROR[0m]
+
+[0m14:34:40.395396 [info ] [MainThread]: [31m2 checks failed:[0m
+[0m14:34:40.400818 [info ] [MainThread]: Project loading failed for the following reason:
+ project path <C:\Users\loq\personal_project\healthcare-data-pipeline\dbt_project.yml> not found
+
+[0m14:34:40.400818 [info ] [MainThread]: dbt was unable to connect to the specified database.
+The database returned the following error:
+
+  >'NoneType' object has no attribute 'close'
+
+Check your database credentials and try again. For more information, visit:
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m14:34:40.401332 [debug] [MainThread]: Command `dbt debug` failed at 14:34:40.401332 after 5.70 seconds
+[0m14:34:40.401332 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DD4C95C770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DD6D39E0F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DD6EB744A0>]}
+[0m14:34:40.401332 [debug] [MainThread]: Flushing usage events
+[0m14:34:41.810090 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m22:13:14.793139 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EB93DBEBD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EB91F056D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EB93DBF8C0>]}
+
+
+============================== 22:13:14.802313 | 3caad962-d6af-47db-9f33-286ac6c8e7c3 ==============================
+[0m22:13:14.802313 [info ] [MainThread]: Running with dbt=1.11.11
+[0m22:13:14.803374 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\loq\\.dbt', 'use_colors': 'True', 'invocation_command': 'dbt list --select tag:patients', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m22:13:14.803906 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\loq\personal_project\healthcare-data-pipeline\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m22:13:14.805502 [debug] [MainThread]: Command `dbt list` failed at 22:13:14.804956 after 0.36 seconds
+[0m22:13:14.805502 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EB94957350>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EB946A1970>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EB90B13770>]}
+[0m22:13:14.806025 [debug] [MainThread]: Flushing usage events
+[0m22:13:16.320088 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m01:55:20.995141 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F047663D40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F043359B80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F0457CD280>]}
+
+
+============================== 01:55:20.999248 | db4646e8-1160-4a9a-9818-d9289b6228b9 ==============================
+[0m01:55:20.999248 [info ] [MainThread]: Running with dbt=1.11.11
+[0m01:55:21.000759 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\loq\\personal_project\\healthcare-data-pipeline', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'invocation_command': 'dbt run --full-refresh', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m01:55:21.000759 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\loq\personal_project\healthcare-data-pipeline\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m01:55:21.002774 [debug] [MainThread]: Command `dbt run` failed at 01:55:21.002774 after 0.30 seconds
+[0m01:55:21.003782 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F042653CE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F04564C320>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F0462AF800>]}
+[0m01:55:21.003782 [debug] [MainThread]: Flushing usage events
+[0m01:55:22.387882 [debug] [MainThread]: An error was encountered while trying to flush usage events

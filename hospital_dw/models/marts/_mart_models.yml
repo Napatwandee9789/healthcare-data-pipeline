@@ -1,0 +1,164 @@
+version: 2
+
+models:
+# --- Dimension Tables ---
+  - name: patients_dim
+    description: "Dimension table for patient profiles, implemented as Slowly Changing Dimension (SCD) Type 2. It tracks historical changes over time by appending new rows with validity flags/dates for each change."
+    columns:
+      - name: patient_surr_id
+        description: "Surrogate Key (Primary Key). Unique identifier for each specific version of a patient's record."
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_id
+        description: "Natural Key / Business Key. Represents the actual patient ID (can repeat across multiple SCD Type 2 rows)."
+
+  - name: d_icd_diagnoses_dim
+    description: "Dimension table containing official ICD disease classifications and descriptions."
+    columns:
+      - name: icd9_surr_id
+        description: "Primary key. Unique ICD code."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: admission_context_dim
+    description: "Dimension table containing descriptive contexts and attributes for each admission."
+    columns:
+      - name: adm_context_surr_id
+        description: "Surrogate Key (Primary Key) for admission context metadata."
+        data_tests:
+          - unique
+          - not_null
+          
+# --- Facts Tables ---
+  - name: admissions_fact
+    description: "Accumulating Snapshot Fact Table tracking the complete lifecycle of a hospital admission."
+    columns:
+      - name: adm_fact_id
+        description: "Primary key of the fact table."
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_surr_id
+        description: "Foreign key linking back to patients_dim."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('patients_dim')   
+              field: patient_surr_id         
+      - name: adm_context_surr_id
+        description: "Foreign key linking back to admission_context_dim."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('admission_context_dim')
+              field: adm_context_surr_id
+      - name: admit_date_surr_id
+        description: "Foreign key linking to the date dimension for the admission date."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('date_dim')
+              field: date_surr_id
+      - name: disch_date_surr_id
+        description: "Foreign key linking to the date dimension for the discharge date."
+        data_tests:
+          - relationships:
+              to: ref('date_dim')
+              field: date_surr_id
+      - name: death_date_surr_id
+        description: "Foreign key linking to the date dimension for the death date, if applicable."
+        data_tests:
+          - relationships:
+              to: ref('date_dim')
+              field: date_surr_id
+      - name: er_in_date_surr_id
+        description: "Foreign key linking to the date dimension for the ER admission date."
+        data_tests:
+          - relationships:
+              to: ref('date_dim')
+              field: date_surr_id
+      - name: er_out_date_surr_id
+        description: "Foreign key linking to the date dimension for the ER discharge date."
+        data_tests:
+          - relationships:
+              to: ref('date_dim')
+              field: date_surr_id
+      - name: admit_time_surr_id
+        description: "Foreign key linking to the time dimension for the admission time."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('time_dim')
+              field: time_surr_id
+      - name: disch_time_surr_id
+        description: "Foreign key linking to the time dimension for the discharge time."
+        data_tests:
+          - relationships:
+              to: ref('time_dim')
+              field: time_surr_id
+      - name: death_time_surr_id
+        description: "Foreign key linking to the time dimension for the death time, if applicable."
+        data_tests:
+          - relationships:
+              to: ref('time_dim')
+              field: time_surr_id
+      - name: er_in_time_surr_id
+        description: "Foreign key linking to the time dimension for the ER admission time."
+        data_tests:
+          - relationships:
+              to: ref('time_dim')
+              field: time_surr_id
+      - name: er_out_time_surr_id
+        description: "Foreign key linking to the time dimension for the ER discharge time."
+        data_tests:
+          - relationships:
+              to: ref('time_dim')
+              field: time_surr_id
+      - name: admit_location_surr_id
+        description: "Foreign key linking to the location dimension for the admission location."
+        data_tests:
+          - relationships:
+              to: ref('locations_dim')
+              field: location_surr_id
+      - name: disch_location_surr_id
+        description: "Foreign key linking to the location dimension for the discharge location."
+        data_tests:
+          - relationships:
+              to: ref('locations_dim')
+              field: location_surr_id
+
+  - name: diagnoses_icd_fact
+    description: "Fact table recording historical diagnosis events for patients during their hospital stays."
+    columns:
+      - name: diagnose_fact_id
+        description: "Primary key of the diagnosis fact table."
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_surr_id
+        description: "Foreign key linking to patients_dim."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('patients_dim')
+              field: patient_surr_id
+      - name: adm_context_surr_id
+        description: "Foreign key linking to admission_context_dim."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('admission_context_dim')
+              field: adm_context_surr_id
+      - name: icd9_surr_id
+        description: "Foreign key linking to icd_diagnoses_dim."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('d_icd_diagnoses_dim')
+              field: icd9_surr_id
+      - name: icd9_code
+        description: "Denormalized ICD-9 code brought directly into the Fact table for faster BI filtering."
+      - name: short_title
+        description: "Denormalized short description of the diagnosis for direct reporting without JOINs."

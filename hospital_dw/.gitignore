@@ -1,0 +1,5 @@
+
+# dbt artifacts & logs
+logs/
+target/
+dbt_packages/

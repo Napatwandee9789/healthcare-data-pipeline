@@ -1,0 +1,76 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'hospital_dw'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'hospital_dw'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/
+# directory as views. These settings can be overridden in the individual model
+# files using the `{{ config(...) }}` macro.
+models:
+  hospital_dw:
+    staging:
+      stg_patients:
+        +tags: ["patients"]
+
+      stg_admissions:
+        +tags: ["admissions"]
+
+      stg_d_icd_diagnoses:
+        +tags: ["d_icd_diagnoses"]
+
+      stg_diagnoses_icd:
+        +tags: ["diagnoses_icd"]
+
+    intermediate:
+      int_admissions:
+        +tags: ["admissions"]
+
+    marts:
+      admissions_fact:
+        +tags: ["admissions"]
+
+      admission_context_dim:
+        +tags: ["admissions"]
+
+      locations_dim:
+        +tags: ["admissions"]
+
+      diagnoses_icd_fact:
+        +tags: ["diagnoses_icd"]
+
+      d_icd_diagnoses_dim:
+        +tags: ["d_icd_diagnoses"]
+
+      patients_dim:
+        +tags: ["patients"]
+
+snapshots:
+  hospital_dw:
+    patients_snapshot:
+      +tags: ["patients"]
+
+
+

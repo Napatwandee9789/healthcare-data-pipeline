@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: bq_raw_hospital  # ชื่ออ้างอิงฝั่ง dbt
+    project: esoteric-energy-500012-e5 # ใส่ Project ID จริง
+    schema: raw_mimic     
+    tables: # ตารางที่เราจะดึงข้อมูลจาก BigQuery มาใช้ใน dbt
+      - name: d_icd_diagnoses
+      - name: patients
+      - name: admissions
+      - name: diagnoses_icd

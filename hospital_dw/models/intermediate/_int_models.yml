@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: int_admissions
+    description: "Intermediate model used for calculating custom metrics and numerical columns derived from admission data before loading into Marts."
+    columns:
+      - name: adm_id
+        description: "Primary key. Verified unique admission identifier."
+        data_tests:
+          - unique
+          - not_null
